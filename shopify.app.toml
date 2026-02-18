@@ -2,7 +2,8 @@
 
 client_id = "2388e23300c22f0530a875b0925f170e"
 name = "SKU"
-application_url = "https://example.com"
+application_url = "https://sku-8rnb.onrender.com"
+
 embedded = true
 
 [build]
@@ -30,4 +31,4 @@ optional_scopes = [ ]
 use_legacy_install_flow = false
 
 [auth]
-redirect_urls = [ "https://example.com/auth/callback" ]
+redirect_urls = [ "https://sku-8rnb.onrender.com/auth/callback" ]
