@@ -30,3 +30,25 @@ model Session {
   collaborator  Boolean?  @default(false)
   emailVerified Boolean?  @default(false)
 }
+
+// Sledované SKU pro synchronizaci zásob (konfigurace)
+model SkuConfig {
+  id        String   @id @default(cuid())
+  shop      String
+  sku       String
+  createdAt DateTime @default(now())
+  @@unique([shop, sku])
+  @@index([shop])
+}
+
+// Cache stavu zásob pro výpočet delta (inventoryItem + location)
+model InventoryCache {
+  id               String   @id @default(cuid())
+  shop             String
+  inventoryItemId  String   // Shopify GID např. gid://shopify/InventoryItem/123
+  locationId       String   // Shopify GID
+  quantity         Int
+  updatedAt        DateTime @updatedAt
+  @@unique([shop, inventoryItemId, locationId])
+  @@index([shop])
+}
